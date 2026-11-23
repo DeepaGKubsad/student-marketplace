@@ -1,0 +1,185 @@
+
+.add-product-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px 5px;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.add-product-intro {
+    margin-bottom: 24px;
+}
+
+.add-product-intro h3 {
+    color: #142d50;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.add-product-intro p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+.add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.add-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.add-form-group label {
+    color: #263b59;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-form-group label span {
+    color: #8795a9;
+    font-weight: 400;
+}
+
+.add-form-group input,
+.add-form-group textarea,
+.add-form-group select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce5f1;
+    border-radius: 9px;
+    background: #fbfdff;
+    color: #24364f;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+.add-form-group input:focus,
+.add-form-group textarea:focus,
+.add-form-group select:focus {
+    border-color: #2878e8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(40, 120, 232, 0.10);
+}
+
+.add-form-group input::placeholder,
+.add-form-group textarea::placeholder {
+    color: #a2afc0;
+}
+
+.add-form-group textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.add-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.image-upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    border: 1.5px dashed #a9c8f2;
+    border-radius: 11px;
+    background: #f5f9ff;
+    text-align: center;
+}
+
+.upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #e2efff;
+    color: #1769e0;
+    font-size: 25px;
+}
+
+.image-upload-area strong {
+    color: #263b59;
+    font-size: 14px;
+}
+
+.image-upload-area p {
+    color: #8795a9;
+    font-size: 12px;
+    margin: 6px 0 12px;
+}
+
+.image-upload-area input {
+    max-width: 100%;
+    padding: 7px;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+}
+
+.selected-image-name {
+    margin-top: 10px;
+    color: #1769e0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.add-product-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1769e0, #3989f5);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-product-submit:hover {
+    background: linear-gradient(135deg, #1256bd, #2878e8);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(23, 105, 224, 0.2);
+}
+
+.add-product-submit span {
+    margin-left: 6px;
+}
+
+.add-product-message {
+    margin: 0;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: #edf5ff;
+    color: #1769e0;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .add-form-row {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .add-product-container {
+        padding: 5px 0;
+    }
+}

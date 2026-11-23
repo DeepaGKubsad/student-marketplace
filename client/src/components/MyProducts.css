@@ -1,0 +1,245 @@
+.my-products-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.my-products-message {
+    color: #71819a;
+    font-size: 13px;
+}
+
+.my-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.my-product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e7edf6;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(35, 77, 133, 0.06);
+    transition: 0.25s ease;
+}
+
+.my-product-card:hover {
+    transform: translateY(-4px);
+    border-color: #c9dcf7;
+    box-shadow: 0 12px 25px rgba(35, 77, 133, 0.1);
+}
+
+.my-product-image-wrapper {
+    height: 185px;
+    position: relative;
+    overflow: hidden;
+    background: #edf3fb;
+}
+
+.my-product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-product-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8495ac;
+}
+
+.my-product-no-image span {
+    font-size: 34px;
+}
+
+.my-product-no-image p {
+    font-size: 12px;
+}
+
+.my-product-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.my-product-status.available {
+    background: #e4f8ef;
+    color: #13865b;
+}
+
+.my-product-status.sold {
+    background: #fff0ed;
+    color: #c4513e;
+}
+
+.my-product-content {
+    padding: 18px;
+}
+
+.my-product-content h3 {
+    margin: 0 0 10px;
+    color: #203958;
+    font-size: 17px;
+}
+
+.my-product-description {
+    min-height: 35px;
+    color: #8290a4;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.my-product-price {
+    margin: 13px 0 8px;
+    color: #1769e0;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.my-product-category {
+    margin: 8px 0 16px;
+    color: #71819a;
+    font-size: 12px;
+}
+
+/* ACTION BUTTONS */
+
+.my-product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.my-product-actions button {
+    flex: 1;
+    min-width: 75px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.my-product-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.94);
+}
+
+.edit-product-btn {
+    background: #1769e0;
+}
+
+.delete-product-btn {
+    background: #dc4c4c;
+}
+
+.mark-sold-btn {
+    background: #159b68;
+}
+
+.save-product-btn {
+    background: #1769e0;
+}
+
+.cancel-edit-btn {
+    background: #718096;
+}
+
+/* EDIT FORM */
+
+.my-product-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.my-product-edit-form h3 {
+    margin-bottom: 8px;
+}
+
+.my-product-edit-form label {
+    color: #526681;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.my-product-edit-form input,
+.my-product-edit-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce5f1;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #263b58;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.my-product-edit-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.my-product-edit-form input:focus,
+.my-product-edit-form textarea:focus {
+    border-color: #1769e0;
+    box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.08);
+}
+
+.edit-actions {
+    margin-top: 12px;
+}
+
+/* EMPTY STATE */
+
+.my-products-empty {
+    padding: 40px 15px;
+    border: 1px dashed #d5e1f0;
+    border-radius: 13px;
+    background: #f9fbff;
+    text-align: center;
+}
+
+.my-products-empty span {
+    font-size: 36px;
+}
+
+.my-products-empty h3 {
+    margin: 12px 0 7px;
+    color: #263e5d;
+    font-size: 17px;
+}
+
+.my-products-empty p {
+    color: #8492a7;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .my-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .my-products-grid {
+        grid-template-columns: 1fr;
+    }
+}

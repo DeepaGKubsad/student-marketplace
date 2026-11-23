@@ -1,0 +1,47 @@
+
+.registration-container {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.registration-container h2 {
+  text-align: center;
+  color: #5146d8;
+  margin-bottom: 25px;
+}
+
+.registration-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.registration-container input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.registration-container button {
+  padding: 12px;
+  background: #5146d8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.registration-container button:hover {
+  background: #4035bd;
+}
+
+.registration-container p {
+  text-align: center;
+  margin-top: 15px;
+}
