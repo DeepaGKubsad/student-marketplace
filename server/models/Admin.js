@@ -20,7 +20,21 @@ const adminSchema = new mongoose.Schema(
     password: {
       type: String,
       required: true
-    }
+    },
+    resetOtpHash: {
+  type: String,
+  default: null
+},
+
+resetOtpExpiresAt: {
+  type: Date,
+  default: null
+},
+
+resetOtpVerified: {
+  type: Boolean,
+  default: false
+}
   },
   { timestamps: true }
 );

@@ -266,6 +266,12 @@ function Dashboard() {
                                                 <strong>Email:</strong>{' '}
                                                 {product.studentId?.email || 'Not available'}
                                             </p>
+                                            <p>
+                                                <strong>Phone:</strong>{' '}
+                                                {product.sellerPhone
+                                                    ? `+91 ${product.sellerPhone}`
+                                                    : 'Not available'}
+                                            </p>
                                         </div>
                                     )}
                                 </div>

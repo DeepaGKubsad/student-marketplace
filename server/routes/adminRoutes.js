@@ -3,6 +3,8 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const Admin = require('../models/Admin');
+const crypto = require('crypto');
+const sendEmail = require('../utils/sendEmail');
 const adminAuthMiddleware = require('../middleware/adminAuthMiddleware');
 
 const router = express.Router();
@@ -52,6 +54,157 @@ router.post('/login', async (req, res) => {
   }
 });
 
+
+// ADMIN FORGOT PASSWORD
+router.post('/forgot-password', async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({
+        message: 'Please enter your email'
+      });
+    }
+
+    const admin = await Admin.findOne({
+      email: email.toLowerCase().trim()
+    });
+
+    if (!admin) {
+      return res.status(200).json({
+        message: 'If the email is registered, an OTP has been sent.'
+      });
+    }
+
+    const otp = crypto.randomInt(100000, 1000000);
+
+    admin.resetOtpHash = crypto
+      .createHash('sha256')
+      .update(String(otp))
+      .digest('hex');
+
+    admin.resetOtpExpiresAt = new Date(
+      Date.now() + 5 * 60 * 1000
+    );
+
+    admin.resetOtpVerified = false;
+
+    await admin.save();
+
+    await sendEmail(
+      admin.email,
+      'CampusMart Admin Password Reset OTP',
+      `Your admin password reset OTP is ${otp}. It is valid for 5 minutes.`
+    );
+
+    res.status(200).json({
+      message: 'If the email is registered, an OTP has been sent.'
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Error sending admin reset OTP'
+    });
+  }
+});
+
+
+// VERIFY ADMIN RESET OTP
+router.post('/verify-reset-otp', async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+
+    if (!email || !otp || !/^[0-9]{6}$/.test(String(otp))) {
+      return res.status(400).json({
+        message: 'Enter a valid 6-digit OTP'
+      });
+    }
+
+    const admin = await Admin.findOne({
+      email: email.toLowerCase().trim()
+    });
+
+    if (
+      !admin ||
+      !admin.resetOtpHash ||
+      !admin.resetOtpExpiresAt ||
+      admin.resetOtpExpiresAt < new Date()
+    ) {
+      return res.status(400).json({
+        message: 'OTP is invalid or expired'
+      });
+    }
+
+    const hashedOtp = crypto
+      .createHash('sha256')
+      .update(String(otp))
+      .digest('hex');
+
+    if (hashedOtp !== admin.resetOtpHash) {
+      return res.status(400).json({
+        message: 'Invalid OTP'
+      });
+    }
+
+    admin.resetOtpVerified = true;
+    await admin.save();
+
+    res.status(200).json({
+      message: 'OTP verified successfully'
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Error verifying OTP'
+    });
+  }
+});
+
+
+// RESET ADMIN PASSWORD
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { email, newPassword } = req.body;
+
+    if (!email || !newPassword || newPassword.length < 8) {
+      return res.status(400).json({
+        message: 'Password must be at least 8 characters long'
+      });
+    }
+
+    const admin = await Admin.findOne({
+      email: email.toLowerCase().trim()
+    });
+
+    if (
+      !admin ||
+      !admin.resetOtpVerified ||
+      !admin.resetOtpExpiresAt ||
+      admin.resetOtpExpiresAt < new Date()
+    ) {
+      return res.status(400).json({
+        message: 'Please verify your OTP first'
+      });
+    }
+
+    admin.password = await bcrypt.hash(newPassword, 10);
+
+    admin.resetOtpHash = null;
+    admin.resetOtpExpiresAt = null;
+    admin.resetOtpVerified = false;
+
+    await admin.save();
+
+    res.status(200).json({
+      message: 'Admin password reset successful'
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: 'Error resetting admin password'
+    });
+  }
+});
 
 router.get('/students', adminAuthMiddleware, async (req, res) => {
   try {

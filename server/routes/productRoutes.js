@@ -48,11 +48,19 @@ router.post(
         description,
         category,
         price,
-        condition
+        condition,
+        sellerPhone
       } = req.body;
+      if (!sellerPhone || !/^[6-9][0-9]{9}$/.test(sellerPhone)) {
+        return res.status(400).json({
+          message: 'Please enter a valid 10-digit Indian mobile number.'
+        });
+      }
 
       const product = new Product({
+
         studentId: req.studentId,
+        sellerPhone,
         productName,
         description,
         category,

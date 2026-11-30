@@ -9,7 +9,8 @@ function AddProduct({ onProductAdded }) {
         description: '',
         category: '',
         price: '',
-        condition: 'Good'
+        condition: 'Good',
+        sellerPhone: ''
     });
 
     const [selectedImage, setSelectedImage] = useState(null);
@@ -34,6 +35,7 @@ function AddProduct({ onProductAdded }) {
             formData.append('category', form.category);
             formData.append('price', Number(form.price));
             formData.append('condition', form.condition);
+            formData.append('sellerPhone', form.sellerPhone);
 
             if (selectedImage) {
                 formData.append('productImage', selectedImage);
@@ -54,7 +56,8 @@ function AddProduct({ onProductAdded }) {
                 description: '',
                 category: '',
                 price: '',
-                condition: 'Good'
+                condition: 'Good',
+                sellerPhone: ''
             });
 
             setSelectedImage(null);
@@ -147,6 +150,29 @@ function AddProduct({ onProductAdded }) {
                         <option value="Good">Good</option>
                         <option value="Fair">Fair</option>
                     </select>
+                </div>
+                <div className="add-form-group">
+                    <label>Seller Contact Number</label>
+
+                    <div className="phone-input-wrapper">
+                        <span className="country-code">+91</span>
+
+                        <input
+                            type="tel"
+                            name="sellerPhone"
+                            placeholder="Enter 10-digit mobile number"
+                            value={form.sellerPhone}
+                            onChange={(e) => {
+                                const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                                setForm({ ...form, sellerPhone: value });
+                            }}
+                            pattern="[6-9][0-9]{9}"
+                            title="Enter a valid 10-digit Indian mobile number"
+                            maxLength={10}
+                            inputMode="numeric"
+                            required
+                        />
+                    </div>
                 </div>
 
                 <div className="add-form-group">

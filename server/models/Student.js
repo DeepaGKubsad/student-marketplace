@@ -24,7 +24,6 @@ const studentSchema = new mongoose.Schema(
       lowercase: true,
       trim: true
     },
-
     password: {
       type: String,
       required: true
@@ -34,16 +33,30 @@ const studentSchema = new mongoose.Schema(
       type: Boolean,
       default: false
     },
-    
-    otpHash: {
-  type: String,
-  default: null
-},
 
-otpExpiresAt: {
-  type: Date,
-  default: null
-}
+    otpHash: {
+      type: String,
+      default: null
+    },
+
+    otpExpiresAt: {
+      type: Date,
+      default: null
+    },
+    resetOtpHash: {
+      type: String,
+      default: null
+    },
+
+    resetOtpExpiresAt: {
+      type: Date,
+      default: null
+    },
+
+    resetOtpVerified: {
+      type: Boolean,
+      default: false
+    }
   },
   { timestamps: true }
 );

@@ -12,6 +12,7 @@ function Registration() {
   });
 
   const [otp, setOtp] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [otpSent, setOtpSent] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -73,10 +74,26 @@ function Registration() {
           <input type="email" name="email" placeholder="Enter your email"
             value={form.email} onChange={handleChange} required />
 
-          <input type="password" name="password"
-            placeholder="Create password (minimum 8 characters)"
-            value={form.password} onChange={handleChange}
-            minLength={8} required />
+          <div className="password-input-wrapper">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              name="password"
+              placeholder="Create password (minimum 8 characters)"
+              value={form.password}
+              onChange={handleChange}
+              minLength={8}
+              required
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? '🙈' : '👁️'}
+            </button>
+          </div>
 
           <button type="submit">Register</button>
         </form>

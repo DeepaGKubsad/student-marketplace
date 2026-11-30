@@ -2,7 +2,9 @@ import './App.css';
 import { useEffect, useState } from 'react';
 import API from './api';
 
+
 import Login from './components/Login';
+import ForgotPassword from './components/ForgotPassword';
 import Dashboard from './components/Dashboard';
 import Registration from './components/Registration';
 import AdminLogin from './components/AdminLogin';
@@ -12,6 +14,7 @@ function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showRegistration, setShowRegistration] = useState(false);
   const [showAdminLogin, setShowAdminLogin] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(
     !!localStorage.getItem('adminToken')
@@ -36,6 +39,13 @@ function App() {
     setShowLogin(!showLogin);
     setShowRegistration(false);
     setShowAdminLogin(false);
+    setShowForgotPassword(false);
+  };
+  const openForgotPassword = () => {
+    setShowLogin(false);
+    setShowRegistration(false);
+    setShowAdminLogin(false);
+    setShowForgotPassword(true);
   };
 
   const openRegistration = () => {
@@ -85,7 +95,8 @@ function App() {
         <Dashboard />
       ) : (
         <>
-          {showLogin && <Login />}
+          {showLogin && <Login onForgotPassword={openForgotPassword} />}
+          {showForgotPassword && <ForgotPassword />}
           {showRegistration && <Registration />}
           {showAdminLogin && <AdminLogin />}
         </>

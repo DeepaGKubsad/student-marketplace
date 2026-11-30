@@ -183,3 +183,29 @@
         padding: 5px 0;
     }
 }
+.phone-input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.country-code {
+    padding: 12px 14px;
+    background: #f1f5fb;
+    color: #1769e0;
+    font-weight: 600;
+    border-right: 1px solid #d5deeb;
+}
+
+.phone-input-wrapper input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 14px;
+}

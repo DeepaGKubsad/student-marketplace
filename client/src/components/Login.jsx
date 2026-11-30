@@ -3,9 +3,10 @@ import { useState } from 'react';
 import API from '../api';
 import './Login.css';
 
-function Login() {
+function Login({ onForgotPassword }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
 
   const handleLogin = async (e) => {
@@ -41,12 +42,32 @@ function Login() {
         />
 
         <input
-          type="password"
+          type={showPassword ? 'text' : 'password'}
           placeholder="Enter your password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
         />
+
+        <div className="password-input-wrapper">
+          
+          <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+          >
+            {showPassword ? '🙈' : '👁️'}
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="forgot-password-link"
+          onClick={onForgotPassword}
+        >
+          Forgot Password?
+        </button>
 
         <button type="submit">Login</button>
       </form>

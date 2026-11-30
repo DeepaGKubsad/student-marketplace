@@ -25,3 +25,76 @@
   border-radius: 6px;
   cursor: pointer;
 }
+.forgot-password-link {
+  background: none;
+  border: none;
+  color: #1769e0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+  margin-top: 5px;
+  text-align: right;
+  width: 100%;
+}
+
+.forgot-password-link:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
+.login-container .forgot-password-link {
+  background: transparent;
+  border: none;
+  color: #1769e0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 5px 0;
+  margin: 5px 0 10px;
+  text-align: right;
+  width: 100%;
+  box-shadow: none;
+}
+
+.login-container .forgot-password-link:hover {
+  background: transparent;
+  color: #0d47a1;
+  text-decoration: underline;
+}
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.login-container .password-input-wrapper .password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px !important;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none;
+  box-shadow: none !important;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.login-container .password-input-wrapper .password-toggle:hover {
+  background: transparent !important;
+}

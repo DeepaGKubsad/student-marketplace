@@ -8,6 +8,11 @@ const productSchema = new mongoose.Schema(
       ref: 'Student',
       required: true
     },
+    sellerPhone: {
+      type: String,
+      required: true,
+      match: /^[6-9][0-9]{9}$/
+    },
 
     productName: {
       type: String,
