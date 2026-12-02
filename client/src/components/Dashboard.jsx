@@ -16,6 +16,7 @@ function Dashboard() {
     const [selectedCategory, setSelectedCategory] = useState('');
     const [contactSellerId, setContactSellerId] = useState(null);
     const [refreshKey, setRefreshKey] = useState(0);
+    const [showAddProduct, setShowAddProduct] = useState(false);
 
     const handleProductsChanged = () => {
         setRefreshKey((previous) => previous + 1);
@@ -118,22 +119,6 @@ function Dashboard() {
                 </button>
             </div>
 
-            {/* Add Product Section */}
-            <section className="dashboard-section add-product-section">
-                <div className="dashboard-section-heading">
-                    <div>
-                        <span className="dashboard-eyebrow">SELL SOMETHING</span>
-                        <h2>Add Your Product</h2>
-                        <p>List an item and let other students discover it.</p>
-                    </div>
-                    <span className="section-icon">＋</span>
-                </div>
-
-                <div className="add-product-wrapper">
-                    <AddProduct onProductAdded={handleProductsChanged} />
-                </div>
-            </section>
-
             {/* Available Products Section */}
             <section className="dashboard-section available-section">
                 <div className="dashboard-section-heading">
@@ -194,7 +179,7 @@ function Dashboard() {
                 )}
 
                 {/* Product Cards */}
-                {products.length === 0 && !message ? (
+                {products.filter((product) => product.status !== 'Sold').length === 0 && !message ? (
                     <div className="empty-products">
                         <span>📦</span>
                         <h3>No products available yet</h3>
@@ -202,81 +187,83 @@ function Dashboard() {
                     </div>
                 ) : (
                     <div className="dashboard-product-grid">
-                        {products.map((product) => (
-                            <article className="product-card" key={product._id}>
-                                <div className="product-image-wrapper">
-                                    {product.productImage ? (
-                                        <img
-                                            className="dashboard-product-image"
-                                            src={`http://localhost:5000${product.productImage}`}
-                                            alt={product.productName}
-                                        />
-                                    ) : (
-                                        <div className="product-no-image">
-                                            <span>📦</span>
-                                            <p>No image available</p>
-                                        </div>
-                                    )}
+                        {products
+                            .filter((product) => product.status !== 'Sold')
+                            .map((product) => (
+                                <article className="product-card" key={product._id}>
+                                    <div className="product-image-wrapper">
+                                        {product.productImage ? (
+                                            <img
+                                                className="dashboard-product-image"
+                                                src={`http://localhost:5000${product.productImage}`}
+                                                alt={product.productName}
+                                            />
+                                        ) : (
+                                            <div className="product-no-image">
+                                                <span>📦</span>
+                                                <p>No image available</p>
+                                            </div>
+                                        )}
 
-                                    <span className={`product-status ${product.status === 'Sold' ? 'sold' : 'available'}`}>
-                                        {product.status || 'Available'}
-                                    </span>
-                                </div>
-
-                                <div className="product-card-content">
-                                    <h3>{product.productName}</h3>
-
-                                    <p className="product-description">
-                                        {product.description}
-                                    </p>
-
-                                    <div className="product-card-footer">
-                                        <strong className="product-price">
-                                            ₹{product.price}
-                                        </strong>
+                                        <span className={`product-status ${product.status === 'Sold' ? 'sold' : 'available'}`}>
+                                            {product.status || 'Available'}
+                                        </span>
                                     </div>
 
-                                    <button
-                                        className="contact-seller-btn"
-                                        onClick={() =>
-                                            setContactSellerId(
-                                                contactSellerId === product._id
-                                                    ? null
-                                                    : product._id
-                                            )
-                                        }
-                                    >
-                                        {contactSellerId === product._id
-                                            ? 'Hide Seller Details'
-                                            : 'Contact Seller'}
-                                    </button>
+                                    <div className="product-card-content">
+                                        <h3>{product.productName}</h3>
 
-                                    {contactSellerId === product._id && (
-                                        <div className="seller-details">
-                                            <h4>Seller Details</h4>
-                                            <p>
-                                                <strong>Name:</strong>{' '}
-                                                {product.studentId?.name || 'Not available'}
-                                            </p>
-                                            <p>
-                                                <strong>USN:</strong>{' '}
-                                                {product.studentId?.usn || 'Not available'}
-                                            </p>
-                                            <p>
-                                                <strong>Email:</strong>{' '}
-                                                {product.studentId?.email || 'Not available'}
-                                            </p>
-                                            <p>
-                                                <strong>Phone:</strong>{' '}
-                                                {product.sellerPhone
-                                                    ? `+91 ${product.sellerPhone}`
-                                                    : 'Not available'}
-                                            </p>
+                                        <p className="product-description">
+                                            {product.description}
+                                        </p>
+
+                                        <div className="product-card-footer">
+                                            <strong className="product-price">
+                                                ₹{product.price}
+                                            </strong>
                                         </div>
-                                    )}
-                                </div>
-                            </article>
-                        ))}
+
+                                        <button
+                                            className="contact-seller-btn"
+                                            onClick={() =>
+                                                setContactSellerId(
+                                                    contactSellerId === product._id
+                                                        ? null
+                                                        : product._id
+                                                )
+                                            }
+                                        >
+                                            {contactSellerId === product._id
+                                                ? 'Hide Seller Details'
+                                                : 'Contact Seller'}
+                                        </button>
+
+                                        {contactSellerId === product._id && (
+                                            <div className="seller-details">
+                                                <h4>Seller Details</h4>
+                                                <p>
+                                                    <strong>Name:</strong>{' '}
+                                                    {product.studentId?.name || 'Not available'}
+                                                </p>
+                                                <p>
+                                                    <strong>USN:</strong>{' '}
+                                                    {product.studentId?.usn || 'Not available'}
+                                                </p>
+                                                <p>
+                                                    <strong>Email:</strong>{' '}
+                                                    {product.studentId?.email || 'Not available'}
+                                                </p>
+                                                <p>
+                                                    <strong>Phone:</strong>{' '}
+                                                    {product.sellerPhone
+                                                        ? `+91 ${product.sellerPhone}`
+                                                        : 'Not available'}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </article>
+                            ))}
                     </div>
                 )}
             </section>
@@ -289,7 +276,17 @@ function Dashboard() {
                         <h2>My Products</h2>
                         <p>View and manage the products you have listed.</p>
                     </div>
-                    <span className="section-icon">📋</span>
+                    <div className="my-products-actions">
+                        <button
+                            type="button"
+                            className="dashboard-primary-btn add-product-open-btn"
+                            onClick={() => setShowAddProduct(true)}
+                        >
+                            + Add Product
+                        </button>
+
+                        <span className="section-icon">📋</span>
+                    </div>
                 </div>
 
                 <MyProducts
@@ -297,6 +294,33 @@ function Dashboard() {
                     onProductsChanged={handleProductsChanged}
                 />
             </section>
+
+            {showAddProduct && (
+                <div
+                    className="add-product-modal-overlay"
+                    onClick={() => setShowAddProduct(false)}
+                >
+                    <div
+                        className="add-product-modal"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            className="add-product-modal-close"
+                            onClick={() => setShowAddProduct(false)}
+                        >
+                            ×
+                        </button>
+
+                        <AddProduct
+                            onProductAdded={() => {
+                                handleProductsChanged();
+                                setShowAddProduct(false);
+                            }}
+                        />
+                    </div>
+                </div>
+            )}
 
         </div>
     );
